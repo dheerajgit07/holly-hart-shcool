@@ -1,0 +1,282 @@
+/* ==========================================================================
+   INTERACTIVE 3D & PROFESSIONAL DESIGN OVERHAUL
+   ========================================================================== */
+
+/* Enhanced Root Tokens for Dynamic Themes */
+
+:root {
+  --3d-perspective: 1200px;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --glow-accent: rgba(var(--accent-rgb, 30, 144, 255), 0.3);
+}
+
+/* 1. Dynamic Interactive Button Component */
+.counter {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid rgba(var(--accent-border-rgb, 255, 255, 255), 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: var(--transition-bounce);
+  margin-bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+    box-shadow: 0 8px 20px var(--glow-accent);
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* 2. Premium 3D Hero Showcase Layering Engine */
+.hero {
+  position: relative;
+  perspective: var(--3d-perspective);
+  transform-style: preserve-3d;
+  padding: 40px 0;
+
+  /* Base Layer (Canvas Background) */
+  .base {
+    width: 180px;
+    position: relative;
+    z-index: 1;
+    transform: translateZ(0px);
+    transition: var(--transition-smooth);
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+  }
+
+  /* Mid Floating Interactive Component */
+  .framework {
+    position: absolute;
+    z-index: 3;
+    top: 25px;
+    height: 32px;
+    inset-inline: 0;
+    margin: 0 auto;
+    
+    /* Advanced True-3D Depth Positioning */
+    transform: translateZ(40px) translateY(0px) rotateX(10deg);
+    filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.2));
+    transition: var(--transition-bounce);
+    animation: floatingGizmo 4s ease-in-out infinite;
+  }
+
+  /* Deep Background Layer */
+  .vite {
+    position: absolute;
+    z-index: 2;
+    top: 95px;
+    height: 30px;
+    width: auto;
+    inset-inline: 0;
+    margin: 0 auto;
+    
+    transform: translateZ(20px) scale(0.95);
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
+    transition: var(--transition-bounce);
+    animation: floatingGizmo 4s ease-in-out infinite 1.5s; /* Offset floating cycle */
+  }
+
+  /* Whole Engine Interaction on Hover */
+  &:hover {
+    .base {
+      transform: rotateX(15deg) rotateY(-10deg) translateZ(-10px);
+    }
+    .framework {
+      transform: translateZ(70px) translateY(-8px) rotateX(25deg) rotateY(-5deg);
+      filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.3));
+    }
+    .vite {
+      transform: translateZ(45px) translateY(4px) rotateX(5deg) scale(1.05);
+    }
+  }
+}
+
+/* 3. Center Shell Layout */
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+  text-align: center;
+
+  @media (max-width: 1024px) {
+    padding: 40px 24px 32px;
+    gap: 20px;
+  }
+}
+
+/* 4. Modular Interactive Navigation Sections */
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  background: linear-gradient(to bottom, transparent, rgba(var(--border-rgb), 0.02));
+
+  & > div {
+    flex: 1 1 0;
+    padding: 40px;
+    transition: var(--transition-smooth);
+
+    &:hover {
+      background: rgba(var(--accent-rgb, 0, 0, 0), 0.01);
+    }
+
+    @media (max-width: 1024px) {
+      padding: 32px 24px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 20px;
+    width: 26px;
+    height: 26px;
+    color: var(--accent);
+    transition: var(--transition-bounce);
+  }
+  
+  /* Trigger visual micro-interaction for sub-sections */
+  & > div:hover .icon {
+    transform: scale(1.15) rotate(5deg);
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Smooth Boundary Segmenters */
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* 5. Clean, Professional Grid Selection System */
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+  margin: 36px 0 0;
+
+  .logo {
+    height: 20px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    background: var(--social-bg);
+    border: 1px solid rgba(var(--border-rgb), 0.4);
+    display: flex;
+    padding: 8px 16px;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+
+    &:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 12px);
+      min-width: 140px;
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+/* Structural Spacing Utilities */
+#spacer {
+  height: 96px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 56px;
+  }
+}
+
+/* 6. Clean Geometric Framing Elements */
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    border: 5px solid transparent;
+    transition: var(--transition-smooth);
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+/* ==========================================================================
+   ACCELERATED HARDWARE ANIMATIONS (Smooth 60fps loops)
+   ========================================================================== */
+@keyframes floatingGizmo {
+  0% {
+    transform: translateZ(40px) translateY(0px) rotateX(10deg);
+  }
+  50% {
+    transform: translateZ(55px) translateY(-6px) rotateX(12deg);
+  }
+  100% {
+    transform: translateZ(40px) translateY(0px) rotateX(10deg);
+  }
+}
