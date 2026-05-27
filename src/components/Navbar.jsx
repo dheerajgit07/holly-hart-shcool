@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 // ==========================================
 // 1. BRAND LOGO COMPONENT
@@ -324,10 +324,34 @@ function OffCanvasMenu({ isOpen, onClose }) {
 export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isOffCanvasOpen, setIsOffCanvasOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Trigger the background switch when user scrolls down more than 20 pixels
+      if (window.scrollY > 20) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   return (
     <>
-      <nav id="navbar_top" className="w-full bg-slate-900 border-b border-slate-800 text-white py-3 px-4 md:px-6 relative z-40">
+      <nav 
+        id="navbar_top" 
+        className={`fixed top-0 left-0 w-full transition-all duration-300 ease-in-out px-4 md:px-6 z-40 ${
+          isScrolled 
+            ? 'bg-slate-950/80 backdrop-blur-md shadow-lg border-b border-slate-900 py-3' 
+            : 'bg-transparent py-5'
+        }`}
+      >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
           <div className="flex items-center gap-4">
@@ -363,12 +387,12 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center" id="main_nav">
             <ul className="flex items-center gap-6 xl:gap-8 font-semibold text-[14px] tracking-wide">
               <li>
-                <a className="hover:text-amber-500 transition-colors" href="/#request_callback">
+                <a className="text-white hover:text-amber-500 transition-colors" href="/#request_callback">
                   Request Callback
                 </a>
               </li>
               <li>
-                <a className="hover:text-amber-500 transition-colors" href="admissions-euro-international-school">
+                <a className="text-white hover:text-amber-500 transition-colors" href="admissions-euro-international-school">
                   Admissions
                 </a>
               </li>
